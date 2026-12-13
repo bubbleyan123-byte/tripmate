@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F5F45">
+<title>TripMate · 大学生出行准备</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 桌面侧栏 -->
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="7.5" width="17" height="12" rx="3"></rect>
+          <path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"></path>
+          <path d="M8.5 12.5h7"></path>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand">TripMate</div>
+        <div class="brand-sub">大学生出行准备</div>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <button class="nav-item is-active" type="button" data-page="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z"></path><path d="M9.5 20.5v-6h5v6"></path></svg>
+        <span>首页</span>
+      </button>
+      <button class="nav-item" type="button" data-page="trips">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="3"></rect><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"></path></svg>
+        <span>我的行程</span>
+      </button>
+      <button class="nav-item" type="button" data-page="trip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v18H7.5A2.5 2.5 0 0 1 5 18.5v-13Z"></path><path d="m9 12 2 2 3.5-4"></path></svg>
+        <span>智能清单</span>
+      </button>
+      <button class="nav-item" type="button" data-page="ai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9 12 3.5Z"></path><path d="M18.5 16.5 19.3 19l2.5.8-2.5.7-.8 2.5-.8-2.5-2.4-.7 2.4-.8.8-2.5Z"></path></svg>
+        <span>AI 助手</span>
+      </button>
+      <button class="nav-item nav-item-cta" type="button" data-page="new">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+        <span>新建行程</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-card">
+        <div class="side-card-title">AI 已就绪</div>
+        <p class="side-card-text">AI 由服务端统一提供，打开即可使用，无需填写密钥。</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-brand">TripMate</span>
+        <span class="topbar-title" id="topbar-title">出行概览</span>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button" data-page="new">新建行程</button>
+    </header>
+
+    <div class="content">
+
+      <!-- 一、首页概览 -->
+      <section id="view-home" class="view is-active">
+        <div class="hero">
+          <div class="hero-eyebrow" id="home-greet">你好</div>
+          <h1 class="hero-title">准备好，再出发</h1>
+          <p class="hero-sub" id="home-sub">先告诉我这次去哪儿，剩下的清单交给我。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-page="new">创建新行程</button>
+            <button class="btn btn-ghost" type="button" data-page="trips">查看我的行程</button>
+          </div>
+        </div>
+
+        <div class="stat-row" id="home-stats"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">近期行程</h2>
+              <p class="panel-sub">按出发时间排序</p>
+            </div>
+            <button class="link" type="button" data-page="trips">全部行程</button>
+          </div>
+          <div id="home-trips" class="card-grid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">出行准备进度</h2>
+              <p class="panel-sub">只统计「必需」项，推荐与按需不计入</p>
+            </div>
+          </div>
+          <div id="home-progress" class="prog-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">待完成事项</h2>
+              <p class="panel-sub">点一条直接去对应清单</p>
+            </div>
+          </div>
+          <div id="home-todos"></div>
+        </div>
+      </section>
+
+      <!-- 二、我的行程 -->
+      <section id="view-trips" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">我的行程</h1>
+            <p class="page-sub" id="trips-sub">所有创建过的行程都在这里</p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-page="new">新建行程</button>
+        </div>
+        <div id="trip-cards"></div>
+      </section>
+
+      <!-- 三、智能准备清单 -->
+      <section id="view-trip" class="view">
+        <button class="back" id="back-trip" type="button">← 我的行程</button>
+        <div class="trip-head">
+          <div class="trip-title" id="trip-title">南京 · 考试面试</div>
+          <div class="trip-meta" id="trip-meta"></div>
+        </div>
+        <div class="prog">
+          <div class="prog-num" id="prog-num">0/0</div>
+          <div class="track"><div class="prog-fill" id="prog-fill"></div></div>
+        </div>
+        <div class="prog-sub" id="prog-sub"></div>
+        <div class="tag-legend">
+          <span class="tag tag-must">必需</span><span class="legend-text">计入进度</span>
+          <span class="tag tag-rec">推荐</span><span class="legend-text">建议带上</span>
+          <span class="tag tag-opt">按需</span><span class="legend-text">看情况</span>
+          <span class="legend-tip">点标签可切换</span>
+        </div>
+
+        <div class="trip-note" id="trip-note" hidden></div>
+        <div class="hint-bar" id="hint-bar" hidden></div>
+        <div id="groups"></div>
+
+        <div class="add-row">
+          <input class="input" id="f-new-item" type="text" placeholder="还有要带的？自己加一条" autocomplete="off">
+          <div class="add-row-foot">
+            <select class="input" id="f-new-cat"></select>
+            <button class="btn btn-soft" id="btn-add-item" type="button">添加</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-soft" id="btn-edit" type="button">改行程</button>
+          <button class="btn btn-soft" id="btn-export" type="button">复制成文字</button>
+          <button class="btn btn-soft" id="btn-archive" type="button">移到归档</button>
+        </div>
+      </section>
+
+      <!-- 四、AI 行程助手 -->
+      <section id="view-ai" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">AI 行程助手</h1>
+            <p class="page-sub">用一句话调整天数和清单，确认后一键应用。</p>
+          </div>
+        </div>
+
+        <div class="ai-context">
+          <label class="field-inline" for="ai-trip">
+            <span class="label">当前行程</span>
+            <select class="input" id="ai-trip"></select>
+          </label>
+          <div class="ai-context-meta" id="ai-context-meta"></div>
+        </div>
+
+        <div class="ai-status" id="ai-status">
+          <span class="ai-status-dot" id="ai-status-dot"></span>
+          <div class="ai-status-body">
+            <strong class="ai-status-title" id="ai-status-title">统一 AI 服务</strong>
+            <span class="ai-status-desc" id="ai-status-desc">正在检查服务状态…</span>
+          </div>
+        </div>
+
+        <div class="ai-log" id="ai-log"></div>
+
+        <div class="ai-quick" id="ai-quick"></div>
+
+        <div class="ai-composer">
+          <textarea class="input" id="ai-input" rows="3" placeholder="例：帮我改成 4 天，再加两件下雨天要带的东西"></textarea>
+          <div class="ai-composer-foot">
+            <span class="ai-hint" id="ai-hint">Enter 发送 · Shift + Enter 换行</span>
+            <button class="btn btn-primary btn-sm" id="ai-send" type="button">发送</button>
+          </div>
+        </div>
+        <p class="ai-note">AI 由 TripMate 统一提供；服务暂时不可用时，基础清单仍可正常使用。</p>
+      </section>
+
+      <!-- 五、新建 / 编辑行程（保留原有全部字段） -->
+      <section id="view-input" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title" id="form-title">新建行程</h1>
+            <p class="page-sub" id="form-sub">填得越具体，清单越准。带 * 的必填。</p>
+          </div>
+        </div>
+
+        <form class="form" id="plan-form">
+          <div class="card form-card">
+            <div class="form-section-title">基本信息</div>
+
+            <label class="field">
+              <span class="label">目的地 *</span>
+              <input class="input" id="f-dest" type="text" placeholder="例：南京" autocomplete="off">
+            </label>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">出发日期</span>
+                <input class="input" id="f-date" type="date">
+              </label>
+              <label class="field">
+                <span class="label">天数</span>
+                <input class="input" id="f-days" type="number" min="1" max="60" value="3">
+              </label>
+            </div>
+
+            <div class="field">
+              <span class="label">交通方式</span>
+              <div class="chips" id="f-transport"></div>
+            </div>
+
+            <label class="field">
+              <span class="label">同行人数</span>
+              <input class="input" id="f-people" type="number" min="1" max="20" value="1">
+            </label>
+          </div>
+
+          <div class="card form-card">
+            <div class="form-section-title">出行场景</div>
+
+            <label class="field">
+              <span class="label">这次去做什么</span>
+              <input class="input" id="f-scene" type="text" placeholder="直接写，例：毕业答辩 / 回家 / 周边两日游" autocomplete="off">
+            </label>
+            <div class="chips" id="f-scene-tags"></div>
+
+            <label class="field">
+              <span class="label">住哪儿</span>
+              <select class="input" id="f-lodging">
+                <option value="none">不过夜 / 当天来回</option>
+                <option value="hotel" selected>酒店 / 民宿</option>
+                <option value="guest">亲友家</option>
+              </select>
+            </label>
+
+            <div class="field">
+              <span class="label">天气（可多选，不确定就跳过）</span>
+              <div class="chips" id="f-weather"></div>
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <div class="form-section-title">个性化需求</div>
+
+            <div class="chip-group">
+              <span class="chip-label">旅行目的</span>
+              <div class="chips" id="chips-goal"></div>
+            </div>
+
+            <div class="chip-group">
+              <span class="chip-label">出行偏好</span>
+              <div class="chips" id="chips-pref"></div>
+            </div>
+
+            <div class="chip-group">
+              <span class="chip-label">个人需要</span>
+              <div class="chips" id="chips-need"></div>
+            </div>
+
+            <textarea class="input" id="f-note" rows="3" placeholder="还想补充什么？例：要给室友带特产，路上容易晕车"></textarea>
+
+            <label class="check-row">
+              <input type="checkbox" id="f-ai" checked>
+              <span>用 AI 补充个性化条目</span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="btn-submit" type="submit">生成清单</button>
+        </form>
+
+        <button class="link-btn" id="toggle-nl" type="button">懒得填？直接说一句</button>
+        <div id="nl-wrap" hidden>
+          <textarea id="raw" class="input" rows="3" placeholder="例：下周三去南京复试，住两晚，坐飞机"></textarea>
+          <button class="btn btn-soft" id="btn-parse" type="button" disabled>用这句话生成</button>
+        </div>
+      </section>
+
+      <!-- 六、自然语言确认（保留） -->
+      <section id="view-confirm" class="view">
+        <button class="back" id="back-input" type="button">← 重新说</button>
+        <h1 class="page-title">我理解成这样</h1>
+        <p class="page-sub">点标签可以去掉不准的，虚线的是我没听清，点一下补充</p>
+        <div class="chips confirm-chips" id="confirm-chips"></div>
+
+        <div class="fill" id="fill-panel" hidden>
+          <div class="fill-title" id="fill-title">补上</div>
+          <input class="input" id="fill-input" type="text" autocomplete="off">
+          <div class="chips" id="fill-options"></div>
+          <div class="fill-actions">
+            <button class="btn btn-soft" id="fill-cancel" type="button">算了</button>
+            <button class="btn btn-primary" id="fill-ok" type="button">确定</button>
+          </div>
+          <p class="tip" id="fill-err"></p>
+        </div>
+
+        <p class="tip" id="confirm-tip"></p>
+        <button class="btn btn-primary btn-block" id="btn-build" type="button">生成清单</button>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- 移动端底部导航 -->
+<nav class="tabbar" id="tabbar">
+  <button class="tab is-active" type="button" data-page="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z"></path></svg>
+    <span>首页</span>
+  </button>
+  <button class="tab" type="button" data-page="trips">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="3"></rect><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"></path></svg>
+    <span>行程</span>
+  </button>
+  <button class="tab" type="button" data-page="trip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v18H7.5A2.5 2.5 0 0 1 5 18.5v-13Z"></path><path d="m9 12 2 2 3.5-4"></path></svg>
+    <span>清单</span>
+  </button>
+  <button class="tab" type="button" data-page="ai">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9 12 3.5Z"></path></svg>
+    <span>AI</span>
+  </button>
+</nav>
+
+<!-- 确认弹窗 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-title" id="modal-title"></div>
+    <p class="modal-text" id="modal-text"></p>
+    <div class="modal-actions">
+      <button class="btn btn-soft" id="modal-cancel" type="button">取消</button>
+      <button class="btn btn-danger" id="modal-ok" type="button">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 完成态 -->
+<div class="finish" id="finish" hidden>
+  <div class="case">
+    <div class="case-handle"></div>
+    <div class="case-body"></div>
+    <div class="case-lid"></div>
+    <div class="case-zipper"></div>
+    <div class="case-check">✓</div>
+  </div>
+  <div class="finish-title">可以出发了</div>
+  <div class="finish-sub" id="finish-sub"></div>
+  <div class="finish-hint">点任意位置继续</div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/rules.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "provider": "deepseek",
+  "baseUrl": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-chat",
+  "keyEnv": "DEEPSEEK_API_KEY",
+  "keyFile": "deepseek.key",
+  "jsonMode": true,
+
+  "_presets": {
+    "zhipu-free": {
+      "provider": "zhipu",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "model": "glm-4-flash",
+      "keyEnv": "ZHIPU_API_KEY",
+      "keyFile": "zhipu.key",
+      "jsonMode": true
+    },
+    "siliconflow": {
+      "provider": "siliconflow",
+      "baseUrl": "https://api.siliconflow.cn/v1/chat/completions",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "keyEnv": "SILICONFLOW_API_KEY",
+      "keyFile": "siliconflow.key",
+      "jsonMode": false
+    },
+    "ollama-local": {
+      "provider": "ollama",
+      "baseUrl": "http://127.0.0.1:11434/v1/chat/completions",
+      "model": "qwen2.5:3b",
+      "keyEnv": "OLLAMA_API_KEY",
+      "keyFile": "ollama.key",
+      "jsonMode": true
+    }
+  }
+}
