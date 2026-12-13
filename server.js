@@ -225,9 +225,12 @@ function buildUserMessage(body) {
       天数: t.days || null,
       住几晚: t.nights || null,
       交通: t.transport || [],
-      同行人数: t.people || 1,
+      同行人数: t.people == null ? 1 : t.people,
       场景: t.scene || '未填',
-      住宿: t.lodging === 'guest' ? '亲友家' : t.lodging === 'none' ? '不过夜' : '酒店民宿',
+      住宿: t.lodging === 'guest' ? '亲友家'
+        : t.lodging === 'none' ? '不过夜'
+        : t.lodging === 'home' ? '自己家'
+        : t.lodging === 'custom' ? (t.lodgingNote || '其他') : '酒店民宿',
       天气: t.weather || [],
       备注: t.note || ''
     },

@@ -422,6 +422,8 @@
     $('f-days').value = 3;
     $('f-people').value = 1;
     $('f-lodging').value = 'hotel';
+    $('f-lodging-note').value = '';
+    syncLodgingNote(false);
     $('f-dest').value = '';
     $('f-date').value = '';
     $('f-scene').value = '';
@@ -502,7 +504,8 @@
 
     var dateVal = $('f-date').value;
     var days = parseInt($('f-days').value, 10) || 1;
-    var people = parseInt($('f-people').value, 10) || 1;
+    var peopleRaw = parseInt($('f-people').value, 10);
+    var people = isNaN(peopleRaw) ? 1 : Math.max(0, Math.min(20, peopleRaw));
     var transport = [];
     Array.prototype.forEach.call($('f-transport').querySelectorAll('.sample.on'), function (b) {
       transport.push(b.textContent);
@@ -514,6 +517,11 @@
     });
 
     var lodging = $('f-lodging').value;
+    var lodgingNote = $('f-lodging-note').value.trim();
+    if (lodging === 'custom' && !lodgingNote) {
+      $('f-lodging-note').focus();
+      return;
+    }
 
     var sceneText = $('f-scene').value.trim();
     var matched = matchScene(sceneText);
@@ -534,6 +542,7 @@
       sceneKey: sceneKey,
       sceneName: sceneKey === 'custom' ? sceneText : '',
       lodging: lodging,
+      lodgingNote: lodging === 'custom' ? lodgingNote : '',
       weather: weather,
       note: note
     };
@@ -561,7 +570,7 @@
       { key: 'date', label: t.depart ? ymd(t.depart) : '出发日期' },
       { key: 'days', label: t.days ? t.days + ' 天' + (t.nights ? ' ' + t.nights + ' 晚' : '') : '天数' },
       { key: 'transport', label: (t.transport || []).join(' / ') },
-      { key: 'people', label: t.people > 1 ? t.people + ' 人' : '1 人' },
+      { key: 'people', label: (t.people == null ? 1 : t.people) + ' 人' },
       { key: 'scene', label: RULES.scenes[t.sceneKey].name }
     ];
 
@@ -724,6 +733,7 @@
       sceneKey: t.sceneKey,
       sceneName: t.sceneName || '',
       lodging: t.lodging || 'hotel',
+      lodgingNote: t.lodgingNote || '',
       weather: t.weather || [],
       note: t.note || '',
       createdAt: existing ? existing.createdAt : Date.now(),
@@ -763,14 +773,24 @@
     tryAi(trip, 'update');
   }
 
+  function syncLodgingNote(focus) {
+    var input = $('f-lodging-note');
+    if (!input) return;
+    var custom = $('f-lodging').value === 'custom';
+    input.hidden = !custom;
+    if (custom && focus) input.focus();
+  }
+
   function openEdit() {
     var trip = ui.trip;
     $('f-dest').value = trip.dest || '';
     $('f-date').value = trip.departISO ? trip.departISO.slice(0, 10) : '';
     $('f-days').value = trip.days || 1;
-    $('f-people').value = trip.people || 1;
+    $('f-people').value = trip.people == null ? 1 : trip.people;
     $('f-scene').value = sceneLabel(trip);
     $('f-lodging').value = trip.lodging || 'hotel';
+    $('f-lodging-note').value = trip.lodgingNote || '';
+    syncLodgingNote(false);
     $('f-note').value = applyChips(trip.note);
     setChips('f-transport', trip.transport || []);
     setChips('f-weather', trip.weather || []);
@@ -832,6 +852,7 @@
         people: trip.people,
         scene: sceneLabel(trip),
         lodging: trip.lodging,
+        lodgingNote: trip.lodgingNote || '',
         weather: trip.weather,
         note: trip.note
       },
@@ -942,7 +963,7 @@
       parts.push('日期待确认');
     }
     if (trip.days) parts.push(trip.days + ' 天');
-    if (trip.people > 1) parts.push(trip.people + ' 人');
+    if (trip.people != null && trip.people !== 1) parts.push(trip.people + ' 人');
     return parts.join(' · ');
   }
 
@@ -1971,6 +1992,7 @@
     $('btn-build').addEventListener('click', onBuild);
 
     $('plan-form').addEventListener('submit', onSubmit);
+    $('f-lodging').addEventListener('change', function () { syncLodgingNote(true); });
     $('toggle-nl').addEventListener('click', function () {
       var wrap = $('nl-wrap');
       wrap.hidden = !wrap.hidden;
